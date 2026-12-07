@@ -63,7 +63,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:ce
 
 /* SHARED */
 section{padding:5rem 3rem;scroll-margin-top:58px;}
-section h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:2.5rem;}
+section h2{font-family:'Playfair Display',serif;font-size:3rem;line-height:1.1;margin-bottom:2.5rem;}
 
 /* EDUCATION */
 .sec-edu{background:var(--cream);}
@@ -95,7 +95,7 @@ section h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:2.5
 
 /* PROJECTS */
 .sec-proj{background:var(--green-pale);}
-.sec-proj h2{color:var(--green-dark);text-align:center;}
+.sec-proj h2{color:var(--green-dark);}
 .proj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;max-width:1300px;margin:0 auto;}
 .proj-card{background:#fff;border:1.5px solid var(--green-light);border-radius:var(--radius);padding:1.4rem 1.2rem;transition:transform .2s,box-shadow .2s;cursor:pointer;}
 .proj-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(130,150,114,.18);}
@@ -203,18 +203,104 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 
 /* ═══════════ NEW: soft single border (projects + skills) ═══════════ */
 /* one thin line just a little darker than the page green; pink on hover */
-.proj-card,.skill-block{
+.skill-block{
   border:1.5px solid #cdd8c6;
   background:#fff;
   transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
 }
-.proj-card:hover,.skill-block:hover{
+.skill-block:hover{
   border-color:var(--pink);
 }
 .skill-block:hover{transform:translateY(-3px);}
-.proj-grid,.skills-grid{gap:1.8rem;}
-.proj-card{display:flex;flex-direction:column;}
-.proj-card .expand-hint{margin-top:auto;}
+.skills-grid{gap:1.8rem;}
+
+/* ═══════════ NEW: playful project cards ═══════════ */
+.ev-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem 1.8rem;max-width:1300px;margin:0 auto;align-items:start;}
+.ev{grid-column:span 6;display:flex;align-items:stretch;border:1.5px solid var(--green-dark);background:transparent;cursor:pointer;overflow:hidden;
+    transition:background .3s,transform .35s cubic-bezier(.3,1.4,.5,1);}
+.ev:hover{background:#fff;transform:translateY(-4px);}
+.ev.wide{grid-column:span 7;} .ev.narrow{grid-column:span 5;}
+/* the coloured date block */
+.ev-date{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;color:var(--green-dark);
+         border-right:1.5px solid var(--green-dark);transition:border-radius .45s cubic-bezier(.3,1.4,.5,1);}
+.ev-date small{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;}
+.ev-date b{font-family:'Playfair Display',serif;font-weight:700;font-size:4.6rem;line-height:.95;letter-spacing:-.03em;}
+.c-pink{background:var(--pink);} .c-sage{background:var(--green-light);} .c-blush{background:var(--pink-light);} .c-moss{background:#b5c4a6;}
+/* the text side */
+.ev-body{padding:1.6rem 1.8rem;display:flex;flex-direction:column;justify-content:center;min-width:0;}
+.ev-body h3{font-family:'Playfair Display',serif;font-weight:400;font-size:1.65rem;line-height:1.1;color:var(--green-dark);margin-bottom:.55rem;letter-spacing:-.01em;}
+.ev-body p{font-size:.9rem;line-height:1.6;color:var(--text-soft);margin-bottom:1rem;}
+.ev-btn{align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-dark);
+        border:1.5px solid var(--green-dark);border-radius:99px;padding:.6rem 1.3rem;transition:background .25s,color .25s;}
+.ev:hover .ev-btn{background:var(--green-dark);color:#fff;}
+
+/* shape 1: pill card with a circle */
+.ev.pill{border-radius:999px;}
+.ev.pill{min-height:210px;}
+.ev.pill .ev-date{height:auto;width:auto;aspect-ratio:1/1;align-self:stretch;min-width:200px;border-radius:50%;border:none;box-shadow:0 0 0 1.5px var(--green-dark);margin:-1px;}
+.ev.pill .ev-body{padding-right:4.5rem;}
+.ev.pill:hover .ev-date{border-radius:36px;}
+/* shape 2: square card, square block */
+.ev.box .ev-date{width:190px;}
+.ev.box:hover .ev-date{border-radius:0 40px 40px 0;}
+/* shape 3: tall card, block on top with labels in a row */
+.ev.stack{flex-direction:column;}
+.ev.stack .ev-date{flex-direction:row;justify-content:space-around;height:170px;border-right:none;border-bottom:1.5px solid var(--green-dark);}
+.ev.stack .ev-body{align-items:center;text-align:center;}
+.ev.stack .ev-btn{align-self:center;}
+.ev.stack:hover .ev-date{border-radius:0 0 50% 50% / 0 0 40px 40px;}
+/* shape 4: rounded card, rounded-square block */
+.ev.soft{border-radius:44px;}
+.ev.soft .ev-date{width:auto;min-width:200px;aspect-ratio:1/1;align-self:stretch;border-radius:44px;border:none;box-shadow:0 0 0 1.5px var(--green-dark);margin:-1px;}
+.ev.soft .ev-date{transition:border-radius .45s cubic-bezier(.3,1.4,.5,1),transform .45s cubic-bezier(.3,1.4,.5,1);}
+.ev.soft .ev-when{transition:transform .45s cubic-bezier(.3,1.4,.5,1);}
+/* light-pink rounded squares stretch into an oval on hover (text stays un-squished) */
+.ev.soft:hover .ev-date{border-radius:50%;transform:scaleX(.78);}
+.ev.soft:hover .ev-when{transform:scaleX(1.282);}
+
+@media(max-width:900px){
+  .ev,.ev.wide,.ev.narrow{grid-column:1 / -1;}
+}
+@media(max-width:560px){
+  .ev,.ev.pill,.ev.soft{flex-direction:column;border-radius:28px;}
+  .ev .ev-date,.ev.pill .ev-date,.ev.soft .ev-date,.ev.box .ev-date,.ev.stack .ev-date{width:auto;height:auto;flex-direction:row;justify-content:space-around;padding:1.1rem;border-radius:0;border:none;border-bottom:1.5px solid var(--green-dark);box-shadow:none;margin:0;aspect-ratio:auto;min-width:0;align-self:auto;}
+  .ev.pill{min-height:0;}
+  .ev .ev-date,.ev.stack .ev-date{min-height:90px;}
+  .ev-date b{font-size:3.4rem;}
+  .ev.pill .ev-body{padding-right:1.8rem;}
+}
+
+/* skills use the same cards, with their skills as little pills */
+.skill-ev{cursor:default;}
+.ev-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.ev.stack .ev-tags{justify-content:center;}
+.ev-tags span{font-size:.82rem;line-height:1.3;color:var(--text);background:#fff;border:1px solid var(--green-light);border-radius:99px;padding:.3rem .75rem;transition:border-color .25s,background .25s;}
+.ev-tags span:hover{border-color:var(--pink);background:var(--pink-light);}
+.ev.skill-ev .ev-body h3{font-size:1.4rem;margin-bottom:.8rem;}
+.ev-btn .arr{display:inline-block;transition:transform .3s cubic-bezier(.3,1.4,.5,1);}
+.ev:hover .ev-btn .arr{transform:translateX(4px);}
+
+/* skills: the group title sits inside the coloured shape */
+.ev-title{font-family:'Playfair Display',serif;font-size:1.45rem;line-height:1.15;color:var(--green-dark);text-align:center;padding:1rem 1.2rem;letter-spacing:-.01em;}
+.ev.skill-ev.box .ev-title{font-size:1.25rem;}
+.ev.skill-ev.stack .ev-title{font-size:1.8rem;}
+.ev.skill-ev .ev-body{justify-content:center;}
+
+/* skills listed with little pink bullet points */
+.ev.skill-ev .ev-body{flex:1;}
+.ev-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1.4rem;margin:0;}
+.ev-tags span{position:relative;padding:0 0 0 1rem;background:none;border:none;border-radius:0;font-size:.9rem;line-height:1.4;color:var(--text);}
+.ev-tags span::before{content:'';position:absolute;left:0;top:.48em;width:6px;height:6px;border-radius:50%;background:var(--pink);}
+.ev-tags span:hover{background:none;color:var(--pink-dark);}
+.ev.stack .ev-tags{justify-content:stretch;text-align:left;width:100%;}
+@media(max-width:560px){section h2{font-size:2.4rem;}}
+
+/* project date range inside the coloured shape */
+.ev-when{font-family:'Playfair Display',serif;font-size:1.3rem;line-height:1.3;color:var(--green-dark);text-align:center;padding:0 1rem;}
+@media(max-width:560px){.ev-when{font-size:1.15rem;}.ev-when br{display:none;}}
+
+.ev.lone{grid-column:4 / span 6;}
+@media(max-width:900px){.ev.lone{grid-column:1 / -1;}}
 </style>
 </head>
 <body>
@@ -383,69 +469,87 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 <section class="sec-proj" id="projects">
   <h2>Projects</h2>
   <p style="text-align:center;color:var(--text-soft);font-size:.88rem;margin-top:-1.5rem;margin-bottom:2rem;"></p>
-  <div class="proj-grid">
+  <div class="ev-grid">
 
-    <div class="proj-card" onclick="openModal('picar')">
-      <div class="proj-thumb">
-        <img src="img/picar1.png" alt="Autonomous Vehicle Control System" loading="lazy">
+    <div class="ev stack narrow" onclick="openModal('eis')">
+      <div class="ev-date c-sage"><span class="ev-when">Sept. – Dec.<br>2026</span></div>
+      <div class="ev-body">
+        <h3>Skin Impedance Spectroscopy on an FPGA</h3>
+        <p>Senior capstone: a low-cost electrical impedance spectroscopy system built on a PYNQ-Z2 board that sweeps 1–100 kHz through the skin and fits a Cole–Cole tissue model, aimed at noninvasive skin lesion assessment.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>Autonomous Vehicle Control System</h3>
-      <p>Raspberry Pi–powered car with real-time image processing, PID speed control, obstacle detection, and autonomous path following.</p>
     </div>
 
-
-    <div class="proj-card" onclick="openModal('climate')">
-      <div class="proj-thumb">
-        <img src="img/climate3.png" alt="Smart Climate Decision System" loading="lazy">
+    <div class="ev pill wide" onclick="openModal('picar')">
+      <div class="ev-date c-pink"><span class="ev-when">Jan. – May<br>2025</span></div>
+      <div class="ev-body">
+        <h3>Autonomous Vehicle Control System</h3>
+        <p>Raspberry Pi–powered car with real-time image processing, PID speed control, obstacle detection, and autonomous path following.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>Smart Climate Decision System</h3>
-      <p>3rd place at AI Hackathon (350+ participants). Multi-agent system optimizing climate strategies with real-time data.</p>
     </div>
 
-    <div class="proj-card" onclick="openModal('mapee')">
-      <div class="proj-thumb">
-        <img src="img/mapee1.png" alt="Motion-Activated Photobooth" loading="lazy">
+    <div class="ev box wide" onclick="openModal('climate')">
+      <div class="ev-date c-sage"><span class="ev-when">Oct.<br>2025</span></div>
+      <div class="ev-body">
+        <h3>Smart Climate Decision System</h3>
+        <p>3rd place at AI Hackathon (350+ participants). Multi-agent system optimizing climate strategies with real-time data.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>Motion-Activated Photobooth</h3>
-      <p>Embedded photobooth with fire safety override, PIR motion detection, countdown, and a live web gallery dashboard.</p>
     </div>
 
-    <div class="proj-card" onclick="openModal('pcb')">
-      <div class="proj-thumb">
-        <img src="img/pcb1.png" alt="USB LED Keychain PCB" loading="lazy" class="contain">
+    <div class="ev stack narrow" onclick="openModal('mapee')">
+      <div class="ev-date c-moss"><span class="ev-when">Nov. – Dec.<br>2025</span></div>
+      <div class="ev-body">
+        <h3>Motion-Activated Photobooth</h3>
+        <p>Embedded photobooth with fire safety override, PIR motion detection, countdown, and a live web gallery dashboard.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>USB LED Keychain PCB</h3>
-      <p>Compact keychain PCB with a USB-A connector, current-limiting resistor, and LED that illuminates when plugged in. Custom floral silkscreen artwork etched into the board.</p>
     </div>
 
-    <div class="proj-card" onclick="openModal('mnist')">
-      <div class="proj-thumb">
-        <img src="img/mnist1.png" alt="Handwritten Digit Classifier" loading="lazy">
+    <div class="ev soft wide" onclick="openModal('pcb')">
+      <div class="ev-date c-blush"><span class="ev-when">June<br>2026</span></div>
+      <div class="ev-body">
+        <h3>USB LED Keychain PCB</h3>
+        <p>Compact keychain PCB with a USB-A connector, current-limiting resistor, and LED that illuminates when plugged in. Custom floral silkscreen artwork etched into the board.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>Handwritten Digit Classifier</h3>
-      <p>Multi-class classifier on the MNIST dataset achieving 81.9% accuracy using cosine similarity and Boolean feature bounds.</p>
     </div>
 
-    <div class="proj-card" onclick="openModal('flood')">
-      <div class="proj-thumb">
-        <img src="img/flood1.png" alt="Flood Risk Analysis" loading="lazy">
+    <div class="ev box narrow" onclick="openModal('mnist')">
+      <div class="ev-date c-sage"><span class="ev-when">Sept.<br>2024</span></div>
+      <div class="ev-body">
+        <h3>Handwritten Digit Classifier</h3>
+        <p>Multi-class classifier on the MNIST dataset achieving 81.9% accuracy using cosine similarity and Boolean feature bounds.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>Flood Risk Analysis — St. Louis</h3>
-      <p>Quantitative analysis of precipitation, temperature, PET, soil moisture, and streamflow drivers of urban flooding.</p>
     </div>
 
-    <div class="proj-card" onclick="openModal('phishing')">
-      <div class="proj-thumb">
+    <div class="ev pill wide" onclick="openModal('flood')">
+      <div class="ev-date c-pink"><span class="ev-when">Jan. – Apr.<br>2024</span></div>
+      <div class="ev-body">
+        <h3>Flood Risk Analysis — St. Louis</h3>
+        <p>Quantitative analysis of precipitation, temperature, PET, soil moisture, and streamflow drivers of urban flooding.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>Phishing Email Detection System</h3>
-      <p>Hybrid rule-based + machine learning pipeline achieving 82% accuracy, deployed as an interactive web interface.</p>
     </div>
 
-    <div class="proj-card" onclick="openModal('gis')">
-      <div class="proj-thumb">
+    <div class="ev soft narrow" onclick="openModal('phishing')">
+      <div class="ev-date c-blush"><span class="ev-when">Nov. – Dec.<br>2025</span></div>
+      <div class="ev-body">
+        <h3>Phishing Email Detection System</h3>
+        <p>Hybrid rule-based + machine learning pipeline achieving 82% accuracy, deployed as an interactive web interface.</p>
+        <span class="ev-btn">Read more</span>
       </div>
-      <h3>Green Paths: GIS Walkway Mapping</h3>
-      <p>Environmental vulnerability index and optimal pedestrian pathway generation for Greene County, MO using ArcGIS Pro.</p>
+    </div>
+
+    <div class="ev stack lone" onclick="openModal('gis')">
+      <div class="ev-date c-moss"><span class="ev-when">April<br>2024</span></div>
+      <div class="ev-body">
+        <h3>Green Paths: GIS Walkway Mapping</h3>
+        <p>Environmental vulnerability index and optimal pedestrian pathway generation for Greene County, MO using ArcGIS Pro.</p>
+        <span class="ev-btn">Read more</span>
+      </div>
     </div>
 
   </div>
@@ -495,60 +599,36 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 <!-- SKILLS -->
 <section class="sec-skills" id="skills">
   <h2>Skills &amp; Experience</h2>
-  <div class="skills-grid">
-    <div class="skill-block">
-      <h4>Security &amp; IT</h4>
-      <ul class="skill-list">
-        <li>Microsoft Intune</li>
-        <li>Microsoft Entra ID</li>
-        <li>Microsoft Defender</li>
-        <li>Microsoft Graph API</li>
-        <li>PowerShell</li>
-        <li>Power BI (DAX)</li>
-        <li>VMware</li>
-        <li>Wireshark</li>
-      </ul>
+  <div class="ev-grid">
+
+    <div class="ev skill-ev pill wide">
+      <div class="ev-date c-sage"><span class="ev-title">Security &amp; IT</span></div>
+      <div class="ev-body">
+        <div class="ev-tags"><span>Microsoft Intune</span><span>Microsoft Entra ID</span><span>Microsoft Defender</span><span>Microsoft Graph API</span><span>PowerShell</span><span>Power BI (DAX)</span><span>VMware</span><span>Wireshark</span></div>
+      </div>
     </div>
-    <div class="skill-block">
-      <h4>Programming &amp; Hardware Description Languages </h4>
-      <ul class="skill-list">
-        <li>Python</li>
-        <li>C</li>
-        <li>C++</li>
-        <li>Java</li>
-        <li>JavaScript</li>
-        <li>R</li>
-        <li>VHDL</li>
-        <li>SystemVerilog</li>
-        <li>HTML/CSS</li>
-        <li>Assembly (RISC-V, ARM, x86-64)</li>
-      </ul>
+
+    <div class="ev skill-ev box narrow">
+      <div class="ev-date c-pink"><span class="ev-title">Programming &amp; Hardware Description Languages</span></div>
+      <div class="ev-body">
+        <div class="ev-tags"><span>Python</span><span>C</span><span>C++</span><span>Java</span><span>JavaScript</span><span>R</span><span>VHDL</span><span>SystemVerilog</span><span>HTML/CSS</span><span>Assembly (RISC-V, ARM, x86-64)</span></div>
+      </div>
     </div>
-    <div class="skill-block">
-      <h4>Tools &amp; Platforms</h4>
-      <ul class="skill-list">
-        <li>MATLAB</li>
-        <li>RStudio</li>
-        <li>GitHub</li>
-        <li>Docker</li>
-        <li>Linux/Bash</li>
-        <li>KiCad</li>
-        <li>NI Multisim</li>
-        <li>PSpice</li>
-        <li>ESRI ArcGIS Pro</li>
-        <li>LTspice</li>
-      </ul>
+
+    <div class="ev skill-ev stack narrow">
+      <div class="ev-date c-blush"><span class="ev-title">Tools &amp; Platforms</span></div>
+      <div class="ev-body">
+        <div class="ev-tags"><span>MATLAB</span><span>RStudio</span><span>GitHub</span><span>Docker</span><span>Linux/Bash</span><span>KiCad</span><span>NI Multisim</span><span>PSpice</span><span>ESRI ArcGIS Pro</span><span>LTspice</span></div>
+      </div>
     </div>
-    <div class="skill-block">
-      <h4>Lab Equipment</h4>
-      <ul class="skill-list">
-        <li>Oscilloscope</li>
-        <li>Digital Multimeter</li>
-        <li>DC Power Supply</li>
-        <li>Function Generator</li>
-        <li>Breadboard Prototyping</li>
-      </ul>
+
+    <div class="ev skill-ev soft wide">
+      <div class="ev-date c-moss"><span class="ev-title">Lab Equipment</span></div>
+      <div class="ev-body">
+        <div class="ev-tags"><span>Oscilloscope</span><span>Digital Multimeter</span><span>DC Power Supply</span><span>Function Generator</span><span>Breadboard Prototyping</span></div>
+      </div>
     </div>
+
   </div>
 </section>
 
@@ -667,6 +747,25 @@ document.addEventListener('click', function(e) {
 });
 
 const projects = {
+  eis: {
+    title: 'PYNQ-Z2-Based Electrical Impedance Spectroscopy for Skin Tissue Characterization',
+    images: ['img/setup.png', 'img/eis_mockload.png', 'img/eis_banana.png', 'img/eis_forearm.png'],
+    meta: 'September – December 2026 · ESE 4970 Capstone Design · worked with a capstone partner and faculty advisor',
+    tags: ['Python', 'FPGA', 'Analog Design'],
+    body: `
+      <p>Suspicious skin lesions are usually checked with an excision biopsy, which is invasive and carries risks like bleeding and infection. Electrical impedance spectroscopy (EIS) measures how tissue conducts current at different frequencies without cutting the skin, but commercial EIS systems are limited, expensive, and hard to access. For our senior capstone, we built a low-cost EIS system for skin characterization on a PYNQ-Z2 FPGA board.</p>
+      <ul>
+        <li>System: the ARM processor (Python) sets each frequency, the FPGA generates the sine wave through a DAC, current is injected into the skin through electrodes, and the FPGA collects voltage and current from the ADC. Python then sweeps 20 log-spaced frequencies from 1 to 100 kHz, computes impedance using I/Q demodulation, and plots the results.</li>
+        <li>Analog front end: four electrodes (outer two inject current, inner two measure voltage), a 10 kΩ resistor limiting current to a safe ~64 µA, a 1 µF capacitor blocking DC, two INA128 instrumentation amplifiers measuring voltage and current, and a 1.65 V reference centering the signal in the ADC's 0–3.3 V range.</li>
+        <li>FPGA &amp; software: 2 Vpp sine output, 500 kS/s sampling (100 MHz clock with a divider of 200), and 5,000 samples per frequency. Each spectrum was fit to a Cole–Cole tissue model to extract R<sub>0</sub>, R<sub>∞</sub>, f<sub>c</sub>, and α.</li>
+        <li>Test samples: a mock skin load (100 Ω + 1 kΩ ∥ 100 nF) to check accuracy, healthy vs. bruised banana (living tissue with cell membranes like skin), and forearm skin.</li>
+        <li>Accuracy: on the mock load, every Cole–Cole parameter was within 3% of expected, |Z| within 2.8%, and phase within 2.0° (goals: 10%, 5%, 3°). Largest frequency error was 0.21%.</li>
+        <li>Tissue damage detection: bruising lowered the banana's R<sub>0</sub> by 93% and raised f<sub>c</sub> about 29×, consistent with damaged cell membranes.</li>
+        <li>Repeatability &amp; speed: |Z| varied by at most 2.2% across 5 sweeps for every sample (goal: under 10%), and a full 20-frequency sweep and plot finished in under 30 seconds.</li>
+        <li>Future work: a faster DAC/ADC to measure skin above 100 kHz, a custom battery-powered PCB, I/Q demodulation on the FPGA, testing more volunteers, and eventually a model to tell healthy skin from lesions.</li>
+      </ul>
+    `
+  },
   picar: {
     title: 'Autonomous Vehicle Control System',
     images: ['img/picar1.png', 'img/picar2.png', 'img/picar3.png'],
@@ -718,7 +817,7 @@ const projects = {
   mapee: {
     title: 'Motion-Activated Photobooth with Fire Safety',
     images: ['img/mapee1.png', 'img/mapee2.png'],
-    meta: 'Fall 2025',
+    meta: 'November – December 2025',
     tags: ['Arduino (C++)'],
     body: `
       <p>Designed and built a Motion-Activated Photobooth, an embedded system combining an interactive photobooth with a real-time flame detection safety subsystem. The system was enclosed in a physical photobooth structure with internal wiring, sensors, and camera hardware.</p>
@@ -734,7 +833,7 @@ const projects = {
   mnist: {
     title: 'Handwritten Digit Classifier (MNIST)',
     images: ['img/mnist1.png', 'img/mnist2.png'],
-    meta: 'Fall 2024',
+    meta: 'September 2024',
     tags: ['MATLAB'],
     body: `
       <p>Developed a three-phase handwritten digit recognition system on the MNIST dataset (24,000 training images, 28×28 pixels), progressing from least squares regression to a multi-class cosine similarity classifier achieving 81.9% overall accuracy.</p>
@@ -748,7 +847,7 @@ const projects = {
   flood: {
     title: 'Flood Risk Analysis — St. Louis City',
     images: ['img/flood1.png', 'img/flood2.png','img/flood3.png'],
-    meta: 'Spring 2024',
+    meta: 'January – April 2024',
     tags: ['MATLAB', 'Hydrology'],
     body: `
       <p>Conducted a comprehensive quantitative analysis of flood risk drivers in St. Louis, MO, modeling five environmental variables across historical and recent datasets and applying statistical correlation to assess each driver's relative influence on flood magnitude and frequency.</p>
@@ -764,7 +863,7 @@ const projects = {
   },
   gis: {
     title: 'Green Paths: GIS Walkway Mapping',
-    meta: 'Spring 2024',
+    meta: 'April 2024',
     tags: ['ArcGIS Pro'],
     body: `
       <p>Used ESRI ArcGIS Pro 3.2 to build an environmental vulnerability index for Greene County, MO and generate optimal pedestrian walkway routes from public schools to environmentally safe areas, avoiding contaminated zones.</p>
@@ -781,7 +880,7 @@ const projects = {
     images: ['img/pcb1.png', 'img/pcb2.png'],
     imageScale: 0.5,
     contain: true,
-    meta: 'Spring 2026',
+    meta: 'June 2026',
     tags: ['KiCad'],
     body: `
       <p>Designed a compact keychain PCB as an introduction to KiCad, covering schematic capture, PCB layout, and 3D rendering. The board plugs into any USB-A port and lights an LED via a current-limiting resistor.</p>
