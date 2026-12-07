@@ -301,6 +301,10 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 
 .ev.lone{grid-column:4 / span 6;}
 @media(max-width:900px){.ev.lone{grid-column:1 / -1;}}
+
+/* projects: two columns; each card drops into the shorter column so there are no gaps */
+.ev-grid.packed{display:flex;gap:1.8rem;align-items:flex-start;}
+.pack-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2rem;}
 </style>
 </head>
 <body>
@@ -469,7 +473,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 <section class="sec-proj" id="projects">
   <h2>Projects</h2>
   <p style="text-align:center;color:var(--text-soft);font-size:.88rem;margin-top:-1.5rem;margin-bottom:2rem;"></p>
-  <div class="ev-grid">
+  <div class="ev-grid packed">
 
     <div class="ev stack narrow" onclick="openModal('eis')">
       <div class="ev-date c-sage"><span class="ev-when">Sept. – Dec.<br>2026</span></div>
@@ -725,6 +729,53 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 </footer>
 
 <script>
+
+// Pack project cards into two columns (each card goes into the shorter column)
+(function () {
+  let cards = null, lastMode = null;
+  function pack(force) {
+    const grid = document.querySelector('.ev-grid.packed');
+    if (!grid) return;
+    if (!cards) cards = [...grid.querySelectorAll(':scope > .ev')];
+    const mode = window.matchMedia('(max-width:1100px)').matches ? 1 : 2;
+    if (mode === lastMode && !force) return;
+    lastMode = mode;
+    grid.innerHTML = '';
+    const cols = [];
+    for (let i = 0; i < mode; i++) { const c = document.createElement('div'); c.className = 'pack-col'; grid.appendChild(c); cols.push(c); }
+    cards.forEach(card => {
+      const shortest = cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a));
+      shortest.appendChild(card);
+      fitShape(card);
+    });
+  }
+  // keep circles round / rounded squares square: shape width = card height
+  function fitShape(card) {
+    const d = card.querySelector('.ev.pill > .ev-date, .ev.soft > .ev-date') ||
+              (card.matches('.pill, .soft') ? card.querySelector('.ev-date') : null);
+    if (!d) return;
+    d.style.width = ''; d.style.height = ''; d.style.alignSelf = ''; d.style.minWidth = ''; card.style.minHeight = '';
+    if (window.matchMedia('(max-width:560px)').matches) return;
+    d.style.minWidth = '0'; d.style.aspectRatio = 'auto';
+    let size = 200;
+    for (let i = 0; i < 10; i++) {
+      d.style.width = size + 'px'; card.style.minHeight = size + 'px';
+      const h = card.offsetHeight;
+      if (Math.abs(h - size) < 1) break;
+      size = Math.min(h, card.offsetWidth * 0.5);
+    }
+    if (Math.abs(card.offsetHeight - parseFloat(d.style.width)) >= 2) {
+      // never settled: keep a true circle / square, centred in the card
+      card.style.minHeight = '';
+      const s2 = Math.round(Math.min(card.offsetWidth * 0.4, 260));
+      d.style.width = d.style.height = s2 + 'px'; d.style.alignSelf = 'center';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', () => pack(true));
+  window.addEventListener('load', () => pack(true));
+  if (document.fonts) document.fonts.ready.then(() => pack(true));
+  window.addEventListener('resize', () => { pack(false); (cards || []).forEach(fitShape); });
+})();
 
 // MOBILE NAV MENU
 function toggleMenu() {
