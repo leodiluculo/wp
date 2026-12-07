@@ -6,7 +6,7 @@
 <title>Ines Nix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -190,6 +190,31 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
   .modal-close{margin:-.8rem -.6rem 0 0;}
 }
 @media(max-width:480px){.proj-grid{grid-template-columns:1fr;}}
+
+/* ═══════════ NEW: burger lines wave on hover ═══════════ */
+.nav-burger span{transform-origin:left center;}
+.nav-burger:not(.open):hover span{background:var(--pink-dark);animation:wave .9s ease-in-out infinite;}
+.nav-burger:not(.open):hover span:nth-child(1){width:22px;animation-delay:0s;}
+.nav-burger:not(.open):hover span:nth-child(2){width:14px;animation-delay:.12s;}
+.nav-burger:not(.open):hover span:nth-child(3){width:18px;animation-delay:.24s;}
+.nav-burger span{transition:transform .25s ease,opacity .25s ease,width .3s ease,background .25s;}
+@keyframes wave{0%,100%{transform:translateX(0);}50%{transform:translateX(5px);}}
+@media (prefers-reduced-motion:reduce){.nav-burger:hover span{animation:none !important;}}
+
+/* ═══════════ NEW: soft single border (projects + skills) ═══════════ */
+/* one thin line just a little darker than the page green; pink on hover */
+.proj-card,.skill-block{
+  border:1.5px solid #cdd8c6;
+  background:#fff;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.proj-card:hover,.skill-block:hover{
+  border-color:var(--pink);
+}
+.skill-block:hover{transform:translateY(-3px);}
+.proj-grid,.skills-grid{gap:1.8rem;}
+.proj-card{display:flex;flex-direction:column;}
+.proj-card .expand-hint{margin-top:auto;}
 </style>
 </head>
 <body>
@@ -366,7 +391,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>Autonomous Vehicle Control System</h3>
       <p>Raspberry Pi–powered car with real-time image processing, PID speed control, obstacle detection, and autonomous path following.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
 
@@ -376,7 +400,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>Smart Climate Decision System</h3>
       <p>3rd place at AI Hackathon (350+ participants). Multi-agent system optimizing climate strategies with real-time data.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
     <div class="proj-card" onclick="openModal('mapee')">
@@ -385,7 +408,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>Motion-Activated Photobooth</h3>
       <p>Embedded photobooth with fire safety override, PIR motion detection, countdown, and a live web gallery dashboard.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
     <div class="proj-card" onclick="openModal('pcb')">
@@ -394,7 +416,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>USB LED Keychain PCB</h3>
       <p>Compact keychain PCB with a USB-A connector, current-limiting resistor, and LED that illuminates when plugged in. Custom floral silkscreen artwork etched into the board.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
     <div class="proj-card" onclick="openModal('mnist')">
@@ -403,7 +424,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>Handwritten Digit Classifier</h3>
       <p>Multi-class classifier on the MNIST dataset achieving 81.9% accuracy using cosine similarity and Boolean feature bounds.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
     <div class="proj-card" onclick="openModal('flood')">
@@ -412,7 +432,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>Flood Risk Analysis — St. Louis</h3>
       <p>Quantitative analysis of precipitation, temperature, PET, soil moisture, and streamflow drivers of urban flooding.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
     <div class="proj-card" onclick="openModal('phishing')">
@@ -420,7 +439,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>Phishing Email Detection System</h3>
       <p>Hybrid rule-based + machine learning pipeline achieving 82% accuracy, deployed as an interactive web interface.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
     <div class="proj-card" onclick="openModal('gis')">
@@ -428,7 +446,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
       <h3>Green Paths: GIS Walkway Mapping</h3>
       <p>Environmental vulnerability index and optimal pedestrian pathway generation for Greene County, MO using ArcGIS Pro.</p>
-      <div class="expand-hint" aria-label="Expand">↗</div>
     </div>
 
   </div>
@@ -865,6 +882,7 @@ function handleSubmit(e) {
     }
   });
 }
+
 </script>
 <script>
 // ===== follow the mouse portrait =====
@@ -952,8 +970,8 @@ let skin = "#FFD2B3";
 let hair = "#5C3A24";
 let outline = "#3A2416";
 let nose = "#F99386";
-let eye = "#B98250";
-let eyeOutline = "#7A4A22";
+let eye = "#8A6A3A";
+let eyeOutline = "#5E4A26";
 let eyeWhite = "#F3E8DE";
 
 p.setup = function () {
@@ -1062,10 +1080,18 @@ function face(x,y){
   // pupils
  p.push();
     p.translate(pupilMove.x, pupilMove.y);
-    p.fill(eye);
     p.stroke(eyeOutline);
-    p.circle(-100, 8, 80); //left
-    p.circle(100, 8, 80); //right
+    // brownish-hazel iris: warm brown centre fading to a mossy gold-green rim
+    [-100, 100].forEach(ex => {
+      const g = ctx.createRadialGradient(ex, 8, 4, ex, 8, 40);
+      g.addColorStop(0,    '#4A2E17');
+      g.addColorStop(0.35, '#7A5028');
+      g.addColorStop(0.65, '#8E6533');
+      g.addColorStop(0.88, '#857A3E');
+      g.addColorStop(1,    '#5F5A2E');
+      p.fill(g);
+      p.circle(ex, 8, 80);
+    });
 
     p.push();
       p.noStroke();
