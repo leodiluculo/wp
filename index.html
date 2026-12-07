@@ -305,6 +305,10 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 /* projects: two columns; each card drops into the shorter column so there are no gaps */
 .ev-grid.packed{display:flex;gap:1.8rem;align-items:flex-start;}
 .pack-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2rem;}
+
+/* a bit more room under the Projects title */
+.sec-proj h2 + p:empty{display:none;}
+.sec-proj .ev-grid{padding-top:1.2rem;}
 </style>
 </head>
 <body>
