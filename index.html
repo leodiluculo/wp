@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Ines Nix</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23F8DDE1'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 0a32 32 0 0 0 0 64z' fill='%23D8959B'/><path d='M32 0a32 32 0 0 1 0 64z' fill='%23829672'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -199,6 +199,10 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
 .nav-burger:not(.open):hover span:nth-child(2){width:14px;animation-delay:.12s;}
 .nav-burger:not(.open):hover span:nth-child(3){width:18px;animation-delay:.24s;}
 .nav-burger span{transition:transform .25s ease,opacity .25s ease,width .3s ease,background .25s;}
+/* smaller arrow when the menu is open */
+.nav-burger.open span{width:13px;}
+.nav-burger.open span:nth-child(1){transform:translate(3px,7px) rotate(45deg);}
+.nav-burger.open span:nth-child(3){transform:translate(3px,-7px) rotate(-45deg);}
 @keyframes wave{0%,100%{transform:translateX(0);}50%{transform:translateX(5px);}}
 @media (prefers-reduced-motion:reduce){.nav-burger:hover span{animation:none !important;}}
 
@@ -797,11 +801,11 @@ document.addEventListener('click', function(e) {
 const projects = {
   eis: {
     title: 'PYNQ-Z2-Based Electrical Impedance Spectroscopy for Skin Tissue Characterization',
-    images: ['img/setup.png', 'img/eis_mockload.png', 'img/eis_banana.png', 'img/eis_forearm.png'],
+    images: ['img/pynq-board.jpg', 'img/schematic.png', 'img/setup.png', 'img/eis_mockload.png', 'img/eis_banana.png', 'img/colecole_bananas.png', 'img/eis_forearm.png'],
     meta: 'September – December 2026',
     tags: ['Python', 'FPGA', 'Analog Design'],
     body: `
-      <p>Suspicious skin lesions are usually checked with an excision biopsy, which is invasive and carries risks like bleeding and infection. Electrical impedance spectroscopy (EIS) measures how tissue conducts current at different frequencies without cutting the skin, but commercial EIS systems are limited, expensive, and hard to access. For our senior capstone, we built a low-cost EIS system for skin characterization on a PYNQ-Z2 FPGA board.</p>
+      <p>Suspicious skin lesions are usually checked with an excision biopsy, which is invasive and carries risks like bleeding and infection. Electrical impedance spectroscopy (EIS) measures how tissue conducts current at different frequencies without cutting the skin, but commercial EIS systems are limited, expensive, and hard to access. This senior capstone project developed a low-cost EIS system for skin characterization on a PYNQ-Z2 FPGA board.</p>
       <ul>
         <li>System: the ARM processor (Python) sets each frequency, the FPGA generates the sine wave through a DAC, current is injected into the skin through electrodes, and the FPGA collects voltage and current from the ADC. Python then sweeps 20 log-spaced frequencies from 1 to 100 kHz, computes impedance using I/Q demodulation, and plots the results.</li>
         <li>Analog front end: four electrodes (outer two inject current, inner two measure voltage), a 10 kΩ resistor limiting current to a safe ~64 µA, a 1 µF capacitor blocking DC, two INA128 instrumentation amplifiers measuring voltage and current, and a 1.65 V reference centering the signal in the ADC's 0–3.3 V range.</li>
@@ -825,7 +829,7 @@ const projects = {
         <li>Speed Control: Estimated motor speed using a photoresistor and a rotating disk with alternating light/dark regions, sampled via an MCP3008 10-bit ADC at 5 ms intervals. Implemented a PID controller (Kp = 19.92, Ki = 13.66, Kd = 0.0 under no load; Kp = 17.0, Ki = 11.0, Kd = 0.0 under load) to maintain a target of 5 RPS. Used circular buffers (deques of size 1000), a 7-point moving average filter, and dynamic threshold normalization to reduce noise and avoid double-counting transitions. Validated accuracy via FFT analysis of the smoothed signal; dominant frequency matched the expected ~5 Hz fundamental.</li>
         <li>Obstacle Detection: Integrated an HC-SR04 ultrasonic sensor to calculate distance via pulse echo timing. The car halted autonomously when obstacles were detected within 20–30 cm.</li>
         <li>Path Following (Blue Tape): Captured frames via the onboard camera, converted RGB to HSV, and applied hue-range masking (90–130) to isolate blue tape. Computed center-of-mass (COM) using OpenCV's moments method and applied Hough line detection (HoughLinesP) on Canny-edge-processed masks to estimate tape angle. Separately masked upper and lower image regions to decompose COM into proportional (travel direction) and integral (positional offset) components, enabling a physically grounded PID-like steering correction.</li>
-        <li>Manual Control + Autonomous Speed: Integrated keyboard input (s/d keys) for real-time servo steering while maintaining closed-loop PID speed control and obstacle stopping — all running simultaneously in a single control loop.</li>
+        <li>Manual Control + Autonomous Speed: Integrated keyboard input (s/d keys) for real-time servo steering while maintaining closed-loop PID speed control and obstacle stopping, all running simultaneously in a single control loop.</li>
         <li>Extended the system to track a moving blue object using COM-based steering. Speed was modulated by the y-position of the COM (distance estimate); steering by x-position offset. Successfully tracked and followed a moving target, decelerating when the target left the frame.</li>
         <li>Results: 1.0 second response time to target speed, 0% overshoot, 0.51 RPS steady-state error. Path following achieved 100% success rate across a wide range of starting conditions including off-track and angled starts.</li>
       </ul>
@@ -838,12 +842,12 @@ const projects = {
     body: `
       <p>Built a hybrid phishing email detection system combining a hand-crafted rule engine with machine learning classifiers, deployed through a web-based interface. The system analyzed email headers, sender domains, embedded URLs, and body content to produce a weighted phishing confidence score.</p>
       <ul>
-        <li>Dataset: Used the Nazario_5 dataset (sourced from Kaggle), containing 1,469 phishing and 1,482 legitimate emails spanning 2015–2021 — a balanced class distribution well-suited for binary classification. Split 80% / 20% for training and testing.</li>
+        <li>Dataset: Used the Nazario_5 dataset (sourced from Kaggle), containing 1,469 phishing and 1,482 legitimate emails spanning 2015–2021, a balanced class distribution well-suited for binary classification. Split 80% / 20% for training and testing.</li>
         <li>Rule Engine (Layer 1): Implemented a heuristic rule-based preprocessing engine covering five categories: Header/Sender Authenticity (spoofed metadata, display name vs. domain mismatch, reply-to mismatch), Domain/Address rules (lookalike domains, suspicious TLDs like .xyz and .click), URL/Link rules (embedded link analysis), and Language/Content rules (urgency language, credential requests). Each rule contributed a weighted score to an overall suspicion rating.</li>
-        <li>ML Model — L2 Logistic Regression (Layer 2): Features included sender address length and randomness, subject character/word length and capitalization ratio, body readability (Flesch-Kincaid), suspicious word count, and URL count/length/TLD suspicion. Applied L2 regularization via gradient descent: grad_L2 = λw, with normalized training data. Achieved ~82% test accuracy.</li>
-        <li>ML Model — Random Forest: Trained with 300 decision trees on the same feature set and fixed random seed. Achieved ~73% test accuracy with strong phishing recall but higher false-positive rate for legitimate emails.</li>
+        <li>ML Model (L2 Logistic Regression, Layer 2): Features included sender address length and randomness, subject character/word length and capitalization ratio, body readability (Flesch-Kincaid), suspicious word count, and URL count/length/TLD suspicion. Applied L2 regularization via gradient descent: grad_L2 = λw, with normalized training data. Achieved ~82% test accuracy.</li>
+        <li>ML Model (Random Forest): Trained with 300 decision trees on the same feature set and fixed random seed. Achieved ~73% test accuracy with strong phishing recall but higher false-positive rate for legitimate emails.</li>
         <li>Integration: The L2 model was selected for the final system due to lower test error. Rule-based score and ML posterior probability were combined into a final weighted confidence score displayed in the UI.</li>
-        <li>Interface: Developed a web-based interface allowing users to input sender address, subject, and body — returning the rule score, ML probability, combined confidence, and flagged suspicious patterns. Color-coded output (red for phishing, green for legitimate) for at-a-glance assessment.</li>
+        <li>Interface: Developed a web-based interface allowing users to input sender address, subject, and body, returning the rule score, ML probability, combined confidence, and flagged suspicious patterns. Color-coded output (red for phishing, green for legitimate) for at-a-glance assessment.</li>
       </ul>
     `
   },
@@ -870,9 +874,9 @@ const projects = {
     body: `
       <p>Developed a three-phase handwritten digit recognition system on the MNIST dataset (24,000 training images, 28×28 pixels), progressing from least squares regression to a multi-class cosine similarity classifier achieving 81.9% overall accuracy.</p>
       <ul>
-        <li>Part I — Least Squares Classifier: Flattened each 28×28 image into a 784-element vector. Solved the least squares problem min_w ||X^T w − Y||² using the pseudoinverse of X^T on a random subset N of training samples. Tested N from 50 to 15,000 — accuracy plateaued around 26.6% at N=10,000, reflecting inherent limitations of raw-pixel least squares without feature extraction.</li>
-        <li>Part II — Boolean Single-Class Classifier: Built a binary classifier for digit k=3. Defined a bounds vector w_k where each entry was 1 if any corresponding pixel was nonzero across all class-3 images. Applied threshold classification using f_k(x) = w_k^T x vs. mean(f_k). Improved by setting w_k entries to 1 only where ≥75% of class-3 images had nonzero pixels — increasing digit-3 accuracy by 29.2% and not-3 accuracy by 6.2% compared to the unmodified bounds.</li>
-        <li>Part III — Multi-Class Classifier: Computed a mean feature vector w_k for each of the 10 digit classes. Classified test images using cosine similarity: cos_sim = (w_k^T x) / (||w_k|| ||x||), assigning each image to the class with the highest score. This normalized for handwriting stroke thickness/intensity. Digits 0 and 1 achieved the highest accuracies (92.4% and 93.1%) due to structurally distinct shapes. Digit 5 had the lowest accuracy (64.7%) due to confusion with 0, 3, and 8. Overall: 81.9% accuracy across all 10 classes on the held-out test set.</li>
+        <li>Part I: Least Squares Classifier: Flattened each 28×28 image into a 784-element vector. Solved the least squares problem min_w ||X^T w − Y||² using the pseudoinverse of X^T on a random subset N of training samples. Tested N from 50 to 15,000; accuracy plateaued around 26.6% at N=10,000, reflecting inherent limitations of raw-pixel least squares without feature extraction.</li>
+        <li>Part II: Boolean Single-Class Classifier: Built a binary classifier for digit k=3. Defined a bounds vector w_k where each entry was 1 if any corresponding pixel was nonzero across all class-3 images. Applied threshold classification using f_k(x) = w_k^T x vs. mean(f_k). Improved by setting w_k entries to 1 only where ≥75% of class-3 images had nonzero pixels, increasing digit-3 accuracy by 29.2% and not-3 accuracy by 6.2% compared to the unmodified bounds.</li>
+        <li>Part III: Multi-Class Classifier: Computed a mean feature vector w_k for each of the 10 digit classes. Classified test images using cosine similarity: cos_sim = (w_k^T x) / (||w_k|| ||x||), assigning each image to the class with the highest score. This normalized for handwriting stroke thickness/intensity. Digits 0 and 1 achieved the highest accuracies (92.4% and 93.1%) due to structurally distinct shapes. Digit 5 had the lowest accuracy (64.7%) due to confusion with 0, 3, and 8. Overall: 81.9% accuracy across all 10 classes on the held-out test set.</li>
       </ul>
     `
   },
@@ -889,7 +893,7 @@ const projects = {
         <li>Potential Evapotranspiration (1900–2018): Calculated using the Penman-Monteith Combination Method, incorporating daily max temperature (NOAA), wind speed (Lambert Airport), vapor pressure (Belleville Research Station), and incoming solar radiation. Mean annual PET: 10.9 m; increasing at 0.0296 m/yr (R² = 0.171). PET was the strongest driver of recent peak flow median discharge (R = 0.821, p = 0.001).</li>
         <li>Soil Moisture & Green-Ampt Modeling: Used International Soil Moisture Network data (2019–2021). Modeled time-to-ponding for three representative St. Louis soil types (silt loam urban complex, frequently-flooded silt loam, and silty clay loam) using the Green-Ampt equation. Soil moisture peaks in winter/spring (~35%), dropping sharply in summer, increasing runoff risk due to lower infiltration capacity during peak precipitation months.</li>
         <li>Peak Streamflow (River Des Peres): Analyzed historic annual peak discharge (1997–2022) and recent daily mean discharge (2010–2022, converted to peaks via MATLAB findpeaks). Calculated recurrence intervals: 2-yr = 98.5 m³/s (historic), 6.3 m³/s (recent). Historic peak flows trended upward (R² = 0.134), with highest flows in May–August. ~1,091 peak flow events detected in the recent dataset (~84/year).</li>
-        <li>Conclusion: Temperature is the dominant driver of historic flood magnitude and frequency in St. Louis. Summer months combine peak temperature, PET, and precipitation with low soil moisture — creating high-runoff conditions. The NRI rates St. Louis as "relatively moderate" flood risk with "very high" social vulnerability, underscoring the need for equitable flood mitigation infrastructure.</li>
+        <li>Conclusion: Temperature is the dominant driver of historic flood magnitude and frequency in St. Louis. Summer months combine peak temperature, PET, and precipitation with low soil moisture, creating high-runoff conditions. The NRI rates St. Louis as "relatively moderate" flood risk with "very high" social vulnerability, underscoring the need for equitable flood mitigation infrastructure.</li>
       </ul>
     `
   },
@@ -900,7 +904,7 @@ const projects = {
     body: `
       <p>Used ESRI ArcGIS Pro 3.2 to build an environmental vulnerability index for Greene County, MO and generate optimal pedestrian walkway routes from public schools to environmentally safe areas, avoiding contaminated zones.</p>
       <ul>
-        <li>Environmental Vulnerability Index (EVI): Combined three reclassified raster layers at 300 m resolution: (1) Hazardous Waste — distance accumulation from operating/former underground storage tanks and petroleum facilities (MO DNR, 2018), reclassified by EPA chemical mobility thresholds (&lt;0.5 mi = 3, 0.5–1 mi = 2, 1–1.5 mi = 1, &gt;1.5 mi = 0); (2) Impervious Surfaces — percent impervious cover from NLCD 2021 (MRLC/CONUS), reclassified 0–20% = 0 through 80–100% = 3; (3) Tree Canopy Cover — percent canopy from NLCD 2021, inversely reclassified (0–10% = 3, 65–100% = 0). Summed layers via Raster Calculator into a 0–9 EVI. Most of the county scored 4 (41%); 5.9% scored 7–9 (hazardous); 13.6% scored 0 (safest).</li>
+        <li>Environmental Vulnerability Index (EVI): Combined three reclassified raster layers at 300 m resolution: (1) Hazardous Waste: distance accumulation from operating/former underground storage tanks and petroleum facilities (MO DNR, 2018), reclassified by EPA chemical mobility thresholds (&lt;0.5 mi = 3, 0.5–1 mi = 2, 1–1.5 mi = 1, &gt;1.5 mi = 0); (2) Impervious Surfaces: percent impervious cover from NLCD 2021 (MRLC/CONUS), reclassified 0–20% = 0 through 80–100% = 3; (3) Tree Canopy Cover: percent canopy from NLCD 2021, inversely reclassified (0–10% = 3, 65–100% = 0). Summed layers via Raster Calculator into a 0–9 EVI. Most of the county scored 4 (41%); 5.9% scored 7–9 (hazardous); 13.6% scored 0 (safest).</li>
         <li>Safest &amp; Hazardous Areas: Isolated EVI scores 0–2 and intersected with Missouri Department of Conservation lands to define environmentally safe destination zones (18.9 km² total, predominantly deciduous forest). Isolated EVI 6–9 as hazardous barriers (295.7 km², 10.7% of county), dominated by medium-intensity developed land.</li>
         <li>Walkway Generation: Of 89 public schools in Greene County, identified 16 outside hazardous areas as walkway origins. Used Distance Accumulation (with hazardous areas as barriers) followed by Optimal Path as Line to generate routes to the nearest safe destination for each school, minimizing both hazardous exposure and travel distance.</li>
         <li>Final Selection: Selected 3 final walkway proposals that intersected with natural glade areas (open rocky outcrops with unique flora/fauna) for maximum aesthetic and educational value. Path lengths: 21 km, 13.9 km, and 10.2 km (average 15 km). Walkways crossed 11 land cover types, predominantly hay/pasture (46.7%) and deciduous forest (18.7%).</li>
