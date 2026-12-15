@@ -1143,22 +1143,22 @@ function face(x,y){
   let hairMove = move.copy();
   hairMove.mult(0.1);
   
-  // hair rear
+  // hair rear (gentle waves)
   const hairLen = 225;
   p.push();
     p.translate(hairMove.x, hairMove.y);
-    p.fill(hair);
-    p.beginShape();
-      p.vertex(-250, -45);
-      p.bezierVertex(-230, -210, -70, -240, 0, -210);
-      p.bezierVertex(70, -240, 230, -210, 250, -45);
-      p.vertex(250, hairLen);
-      p.vertex(200, hairLen);
-      p.vertex(180, hairLen - 35);
-      p.vertex(160, hairLen);
-      p.vertex(-250, hairLen);
-      p.vertex(-250, -45);
-    p.endShape(p.CLOSE);
+    const waveX = (y, s) => { const t = (y + 45) / 270; return s * (250 + 16 * t * Math.sin(t * Math.PI * 4)); };
+    ctx.beginPath();
+    ctx.moveTo(-250, -45);
+    ctx.bezierCurveTo(-230, -210, -70, -240, 0, -210);
+    ctx.bezierCurveTo(70, -240, 230, -210, 250, -45);
+    for (let y = -45; y <= hairLen; y += 5) ctx.lineTo(waveX(y, 1), y);
+    const xr = waveX(hairLen, 1), xl = waveX(hairLen, -1);
+    for (let x = xr; x >= xl; x -= 5) { const u = (x - xl) / (xr - xl); ctx.lineTo(x, hairLen + 9 * Math.sin(u * Math.PI * 6)); }
+    for (let y = hairLen; y >= -45; y -= 5) ctx.lineTo(waveX(y, -1), y);
+    ctx.closePath();
+    ctx.fillStyle = hair;
+    ctx.fill();
   p.pop();
 
   // face
