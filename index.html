@@ -529,15 +529,6 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       </div>
     </div>
 
-    <div class="ev box narrow" onclick="openModal('mnist')">
-      <div class="ev-date c-blush"><span class="ev-when">Sept.<br>2024</span></div>
-      <div class="ev-body">
-        <h3>Handwritten Digit Classifier</h3>
-        <p>Multi-class classifier on the MNIST dataset achieving 81.9% accuracy using cosine similarity and Boolean feature bounds.</p>
-        <span class="ev-btn">Read more</span>
-      </div>
-    </div>
-
     <div class="ev stack lone" onclick="openModal('gis')">
       <div class="ev-date c-sage"><span class="ev-when">April<br>2024</span></div>
       <div class="ev-body">
@@ -863,20 +854,6 @@ const projects = {
         <li>Implemented both the backend agent coordination logic and the frontend user interface, iterating on UI design throughout the event to prioritize clarity and usability for non-technical users.</li>
         <li>Integrated real-time data feeds into the agent decision loop, enabling the system to dynamically update recommendations as environmental conditions changed.</li>
         <li>Collaborated with a cross-functional team under time pressure, coordinating on API integration, agent design, and final presentation. <a href="https://skandalaris.wustl.edu/skandalaris-center-and-hack-washu-host-dynamic-fall-hackathon/" target="_blank" rel="noopener" style="color:var(--green);">View event recap ↗</a></li>
-      </ul>
-    `
-  },
-  mnist: {
-    title: 'Handwritten Digit Classifier (MNIST)',
-    images: ['img/mnist1.png', 'img/mnist2.png'],
-    meta: 'September 2024',
-    tags: ['MATLAB'],
-    body: `
-      <p>Developed a three-phase handwritten digit recognition system on the MNIST dataset (24,000 training images, 28×28 pixels), progressing from least squares regression to a multi-class cosine similarity classifier achieving 81.9% overall accuracy.</p>
-      <ul>
-        <li>Part I: Least Squares Classifier: Flattened each 28×28 image into a 784-element vector. Solved the least squares problem min_w ||X^T w − Y||² using the pseudoinverse of X^T on a random subset N of training samples. Tested N from 50 to 15,000; accuracy plateaued around 26.6% at N=10,000, reflecting inherent limitations of raw-pixel least squares without feature extraction.</li>
-        <li>Part II: Boolean Single-Class Classifier: Built a binary classifier for digit k=3. Defined a bounds vector w_k where each entry was 1 if any corresponding pixel was nonzero across all class-3 images. Applied threshold classification using f_k(x) = w_k^T x vs. mean(f_k). Improved by setting w_k entries to 1 only where ≥75% of class-3 images had nonzero pixels, increasing digit-3 accuracy by 29.2% and not-3 accuracy by 6.2% compared to the unmodified bounds.</li>
-        <li>Part III: Multi-Class Classifier: Computed a mean feature vector w_k for each of the 10 digit classes. Classified test images using cosine similarity: cos_sim = (w_k^T x) / (||w_k|| ||x||), assigning each image to the class with the highest score. This normalized for handwriting stroke thickness/intensity. Digits 0 and 1 achieved the highest accuracies (92.4% and 93.1%) due to structurally distinct shapes. Digit 5 had the lowest accuracy (64.7%) due to confusion with 0, 3, and 8. Overall: 81.9% accuracy across all 10 classes on the held-out test set.</li>
       </ul>
     `
   },
