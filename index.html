@@ -488,7 +488,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
       <div class="ev-date c-moss"><span class="ev-when">Sept. – Dec.<br>2026</span></div>
       <div class="ev-body">
         <h3>PYNQ-Z2-Based Electrical Impedance Spectroscopy for Skin Tissue Characterization</h3>
-        <p>Senior capstone: a low-cost electrical impedance spectroscopy system built on a PYNQ-Z2 board that sweeps 1–100 kHz through the skin and fits a Cole–Cole tissue model, aimed at noninvasive skin lesion assessment.</p>
+        <p>Senior capstone: a low-cost electrical impedance spectroscopy system on a PYNQ-Z2 board that measures impedance from 1–100 kHz and fits a Cole–Cole tissue model, as a step toward noninvasive skin lesion assessment.</p>
         <span class="ev-btn">Read more</span>
       </div>
     </div>
@@ -539,7 +539,7 @@ footer{background:var(--footer-bg);color:var(--footer-text);padding:1.8rem 3rem;
     </div>
 
     <div class="ev pill wide" onclick="openModal('flood')">
-      <div class="ev-date c-pink"><span class="ev-when">Jan. – Apr.<br>2024</span></div>
+      <div class="ev-date c-blush"><span class="ev-when">Jan. – Apr.<br>2024</span></div>
       <div class="ev-body">
         <h3>Flood Risk Analysis</h3>
         <p>Quantitative analysis of precipitation, temperature, PET, soil moisture, and streamflow drivers of urban flooding.</p>
@@ -796,16 +796,16 @@ const projects = {
     meta: 'September – December 2026',
     tags: ['Python', 'FPGA', 'Analog Design'],
     body: `
-      <p>Suspicious skin lesions are usually checked with an excision biopsy, which is invasive and carries risks like bleeding and infection. Electrical impedance spectroscopy (EIS) measures how tissue conducts current at different frequencies without cutting the skin, but commercial EIS systems are limited, expensive, and hard to access. This senior capstone project developed a low-cost EIS system for skin characterization on a PYNQ-Z2 FPGA board.</p>
+      <p>Suspicious skin lesions are usually evaluated with an excision biopsy, which is invasive and carries risks like bleeding and infection. Electrical impedance spectroscopy (EIS) measures how tissue conducts current across frequencies without cutting the skin, since cell membranes block low-frequency current but let higher frequencies pass. The only FDA-approved EIS system for melanoma assessment costs about $7,500 plus $49 per use. This senior capstone project developed a low-cost EIS prototype on a PYNQ-Z2 FPGA board to test whether accessible hardware can characterize tissue.</p>
       <ul>
-        <li>System: the ARM processor (Python) sets each frequency, the FPGA generates the sine wave through a DAC, current is injected into the skin through electrodes, and the FPGA collects voltage and current from the ADC. Python then sweeps 20 log-spaced frequencies from 1 to 100 kHz, computes impedance using I/Q demodulation, and plots the results.</li>
-        <li>Analog front end: four electrodes (outer two inject current, inner two measure voltage), a 10 kΩ resistor limiting current to a safe ~64 µA, a 1 µF capacitor blocking DC, two INA128 instrumentation amplifiers measuring voltage and current, and a 1.65 V reference centering the signal in the ADC's 0–3.3 V range.</li>
-        <li>FPGA &amp; software: 2 Vpp sine output, 500 kS/s sampling (100 MHz clock with a divider of 200), and 5,000 samples per frequency. Each spectrum was fit to a Cole–Cole tissue model to extract R<sub>0</sub>, R<sub>∞</sub>, f<sub>c</sub>, and α.</li>
-        <li>Test samples: a mock skin load (100 Ω + 1 kΩ ∥ 100 nF) to check accuracy, healthy vs. bruised banana (living tissue with cell membranes like skin), and forearm skin.</li>
-        <li>Accuracy: on the mock load, every Cole–Cole parameter was within 3% of expected, |Z| within 2.8%, and phase within 2.0° (goals: 10%, 5%, 3°). Largest frequency error was 0.21%.</li>
-        <li>Tissue damage detection: bruising lowered the banana's R<sub>0</sub> by 93% and raised f<sub>c</sub> about 29×, consistent with damaged cell membranes.</li>
-        <li>Repeatability &amp; speed: |Z| varied by at most 2.2% across 5 sweeps for every sample (goal: under 10%), and a full 20-frequency sweep and plot finished in under 30 seconds.</li>
-        <li>Future work: a faster DAC/ADC to measure skin above 100 kHz, a custom battery-powered PCB, I/Q demodulation on the FPGA, testing more volunteers, and eventually a model to tell healthy skin from lesions.</li>
+        <li>System: Python on the ARM processor writes each frequency to a custom register bank over AXI4-Lite. On the FPGA, a DDS Compiler generates the sine wave, a custom core drives the DAC and ADC over SPI from one shared 500 kS/s sample tick (keeping excitation and sampling synchronized for accurate phase), and AXI DMA streams the samples into memory.</li>
+        <li>Analog front end: four electrodes (outer two inject current, inner two measure voltage), a 10 kΩ resistor limiting current to at most ~64 µA RMS (safety limit: 100 µA), a 1 µF capacitor blocking DC, and two INA128 instrumentation amplifiers measuring the voltage across the test subject and across a 1 kΩ reference resistor. A buffered 1.65 V reference centers both signals in the ADC's 0–3.3 V range.</li>
+        <li>Signal processing: each sweep covers 20 log-spaced frequencies from 1 to 100 kHz. Amplitude and phase come from a least-squares sine fit (equivalent to I/Q demodulation), and each spectrum is fit to the Cole–Cole model with weighted nonlinear least squares to extract R<sub>0</sub>, R<sub>∞</sub>, f<sub>c</sub>, and α.</li>
+        <li>Test subjects: a mock skin load (100 Ω in series with 1 kΩ ∥ 100 nF) with known Cole–Cole parameters, and a banana measured before and after bruising, since its impedance also depends on cell membrane integrity.</li>
+        <li>Accuracy: on the mock load, every Cole–Cole parameter was within 3% of expected, |Z| within 2.8%, and phase within 2.0° (goals: 10%, 5%, 3°). Largest frequency error was 0.21% (goal: 1%).</li>
+        <li>Tissue damage detection: bruising lowered the banana's R<sub>0</sub> by 93% and raised f<sub>c</sub> about 29×, consistent with damaged cell membranes and close to the 92% drop reported in published banana decay studies.</li>
+        <li>Repeatability, speed &amp; cost: |Z| varied by at most 2.2% across five sweeps of each subject (goal: under 10%), a full sweep and plot finished in under 30 seconds, and purchased components totaled $192.90.</li>
+        <li>Future work: faster converters to extend the sweep below 1 kHz and above 100 kHz, I/Q demodulation on the FPGA, studies of electrode placement, pressure, and skin hydration, and, with ethical approval, measurements of healthy and lesioned human skin with a classification model to tell them apart.</li>
       </ul>
     `
   },
